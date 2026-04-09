@@ -1,0 +1,52 @@
+body{
+    background: linear-gradient(to right, rgba(165, 101, 167, 0.844), #fee3fe);
+}
+#desing{
+    width: 60%;
+    background-color: rgba(186, 35, 200, 0.558);
+    margin-left: 20%;
+    margin-right: 20%;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    margin-top: 5%;
+    padding: 20px;
+    border-radius: 20px ;
+    border: 2px solid rgb(65, 2, 78);
+}
+.input{
+    background-color: rgba(244, 230, 215, 0.571);
+}
+.estilo{
+background-color: rgba(132, 0, 255, 0.386);
+color: black;
+}
+table {
+    width: 70%;
+    border-collapse: collapse;
+    background-color: transparent !important;
+}
+th, td {
+    border: 2px solid rgb(65, 2, 78) !important;
+    padding: 4px;
+    text-align: center;
+    background-color: transparent !important;
+}
+.btn:hover {
+    background-color: #8d2dc8; 
+    color: rgb(255, 255, 255);     
+}
+@media (max-width: 850px){
+    #desing{
+        width: 70%;
+        margin-left: 15%;
+        margin-right: 15%;
+    }
+}
+@media (max-width: 510px){
+    #desing{
+        width: 80%;
+        margin-left: 10%;
+        margin-right: 10%;
+    }
+}
