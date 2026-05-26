@@ -1,52 +1,50 @@
 body{
-    background: linear-gradient(to right, rgba(165, 101, 167, 0.844), #fee3fe);
+    background: linear-gradient(to right, rgba(59, 59, 155, 0.69), rgba(128, 0, 128, 0.696));
 }
-#desing{
-    width: 60%;
-    background-color: rgba(186, 35, 200, 0.558);
-    margin-left: 20%;
-    margin-right: 20%;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    margin-top: 5%;
-    padding: 20px;
-    border-radius: 20px ;
-    border: 2px solid rgb(65, 2, 78);
+.divfundo{
+    width: 80%;
+    height: 85dvh;
+    background-color: rgb(204, 190, 214);
+    border-radius: 10px;
+    border: 2px solid rgb(128, 0, 128);
+    padding-block: 3dvh;
+    padding-inline: 4dvw;
 }
-.input{
-    background-color: rgba(244, 230, 215, 0.571);
+.cortexto{
+    color: rgb(128, 0, 128);
 }
 .estilo{
-background-color: rgba(132, 0, 255, 0.386);
-color: black;
+    background-color: rgba(59, 59, 155, 0.69);
+    color: black;
+    width: 40%;
+}
+.divimg{
+   position: absolute;
+    bottom: 0;
+    left: 0;
+    width: clamp(150px, 15vw, 300px);
+    height: auto;
+}
+img{
+    height: clamp(300px, 200vw, 350px);
+    width: clamp(500px, 250vw, 550px);
+    margin-bottom: 0;
+    transform: scaleX(-1);
+}
+.divform{
+    width:58dvw;
+}
+.tabela{
+    width: 100%;
 }
 table {
-    width: 70%;
+    width: auto;
     border-collapse: collapse;
     background-color: transparent !important;
 }
 th, td {
-    border: 2px solid rgb(65, 2, 78) !important;
+    border: 2px solid rgba(59, 59, 155, 0.69) !important;
     padding: 4px;
     text-align: center;
     background-color: transparent !important;
-}
-.btn:hover {
-    background-color: #8d2dc8; 
-    color: rgb(255, 255, 255);     
-}
-@media (max-width: 850px){
-    #desing{
-        width: 70%;
-        margin-left: 15%;
-        margin-right: 15%;
-    }
-}
-@media (max-width: 510px){
-    #desing{
-        width: 80%;
-        margin-left: 10%;
-        margin-right: 10%;
-    }
 }

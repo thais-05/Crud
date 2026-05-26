@@ -7,41 +7,42 @@ $mysqli = include __DIR__ . '/PHP/conexao.php';
 // Consulta para pegar todos os dados da tabela "corretores"
 
 
-$euteamo = $mysqli->prepare("SELECT id, nome, creci, CPF FROM corretores");
-$euteamo->execute();
-$amomais = $euteamo->get_result();
+$conexao = $mysqli->prepare("SELECT id, nome, creci, CPF FROM corretores");
+$conexao->execute();
+$dados = $conexao->get_result();
 error_log("1");
 ?>
-<!doctype html>
+<!DOCTYPE html>
 <html lang="pt-br">
-    <head>
-        <title>Cadastro de Corretor</title>
-        <meta charset="utf-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
-        <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-        <link rel="stylesheet" href="./CSS/Formulario.css">
-        <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script> <!-- SweetAlert -->
-    </head>
-
-    <body>
-        <div id="desing" class="container mt-4">
-            <h3 id="form-title">Cadastro de Corretor</h3>
-            <br>
-            <form method="POST" action="./PHP/cadastrarinfo.php" id="form-corretor">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="./CSS/Formulario.css">
+    <title>Bootstrap</title>
+</head>
+<body>
+    <main class="d-flex justify-content-center align-items-center vh-100">
+    <div class="divfundo">
+    <h1 class="text-center cortexto" id="form-title">Cadastro de Corretor</h1>
+    <div class="d-flex mt-5 d-flex justify-content-center gap-5 cortexto">
+            <div class="divform ">
+            <h2>Digite os seus dados</h2>
+                 <form method="POST" action="./PHP/cadastrarinfo.php" id="form-corretor">
                 <input type="hidden" name="id" id="user-id" value="">
-                <div class="d-flex gap-2">
+                <div class="d-flex gap-2 mt-4 mb-3">
                     <input type="text" placeholder="Digite seu CPF" name="cpf" id="user-cpf" class="form-control input" minlength="11" required>
                     <input type="text" placeholder="Digite seu Creci" name="creci" id="user-creci" class="form-control input" minlength="2" required>
                 </div>
-                <br>
                 <input type="text" placeholder="Digite seu nome" name="nome" id="user-nome" class="form-control input" minlength="2" required>
-                <br>
-                <button type="submit" class="btn form-control estilo" id="submit-btn">Enviar</button>
-                <button type="button" class="btn btn-secondary form-control estilo mt-2" id="cancel-btn" style="display:none;" onclick="cancelarEdicao()">Cancelar</button>
+                <div class="d-flex justify-content-center">
+                <button type="submit" class="btn form-control estilo mt-3" id="submit-btn">Enviar</button>
+                </div>
+                <button type="button" class="btn btn-secondary form-control estilo mt-2 " id="cancel-btn" style="display:none;" onclick="cancelarEdicao()">Cancelar</button>
             </form>
-        </div>
-        <br>
-        <div id="centro" class="container">
+            </div>
+            <div class="tabela">
             <table class="table table-bordered">
                 <thead>
                     <tr>
@@ -49,17 +50,17 @@ error_log("1");
                         <th>Nome</th>
                         <th>Creci</th>
                         <th>CPF</th>
+                        <th>Edições</th>
                     </tr>
                 </thead>
-                <tbody>
                     <?php
                     error_log("2");
                     function formatarCPF($cpf) {
                         return preg_replace("/(\d{3})(\d{3})(\d{3})(\d{2})/", "$1.$2.$3-$4", $cpf);
                     }
 
-                    if ($amomais->num_rows > 0) {
-  					  while ($row = $amomais->fetch_assoc()) {
+                    if ($dados->num_rows > 0) {
+  					  while ($row = $dados->fetch_assoc()) {
                             echo "<tr data-id='" . $row['id'] . "'>";
                             echo "<td>" . $row['id'] . "</td>";
                             echo "<td>" . $row['nome'] . "</td>";
@@ -79,68 +80,14 @@ error_log("1");
                 </tbody>
             </table>
         </div>
+        </div>
+    </main>
+    <div class="divimg">
+            <img src="./IMG/Imagem-mulher.png" alt="" class="img">
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 
-        <script>
-            document.addEventListener("DOMContentLoaded", function () {
-                const cpfInput = document.getElementById("user-cpf");
-                const form = document.getElementById("form-corretor");
-
-                cpfInput.addEventListener("input", function () {
-                    let cpf = cpfInput.value.replace(/\D/g, "");
-                    if (cpf.length > 11) cpf = cpf.slice(0, 11);
-                    
-                    if (cpf.length > 10) {
-                        cpfInput.value = cpf.replace(/(\d{3})(\d{3})(\d{3})(\d{1,2})/, "$1.$2.$3-$4");
-                    } else if (cpf.length >= 7) {
-                        cpfInput.value = cpf.replace(/(\d{3})(\d{3})(\d{1,3})/, "$1.$2.$3");
-                    } else if (cpf.length >= 4) {
-                        cpfInput.value = cpf.replace(/(\d{3})(\d{1,3})/, "$1.$2");
-                    } else {
-                        cpfInput.value = cpf;
-                    }
-                });
-
-                form.addEventListener("submit", function (e) {
-                    const cpf = cpfInput.value.replace(/\D/g, "");
-                    if (cpf.length !== 11) {
-                        e.preventDefault();
-                        Swal.fire({
-                            title: "Erro",
-                            text: "O CPF deve conter exatamente 11 números.",
-                            icon: "error"
-                        });
-                    }
-                });
-            });
-
-            function editar(id) {
-                document.getElementById("form-title").innerText = "Editar Corretor";
-                document.getElementById("submit-btn").innerText = "Salvar Alterações";
-                document.getElementById("cancel-btn").style.display = "block";
-
-                const linha = document.querySelector(`tr[data-id='${id}']`);
-                if (linha) {
-                    document.getElementById("user-id").value = id;
-                    document.getElementById("user-nome").value = linha.children[1].innerText;
-                    document.getElementById("user-creci").value = linha.children[2].innerText;
-                    document.getElementById("user-cpf").value = linha.children[3].innerText;
-                }
-            }
-
-            function cancelarEdicao() {
-                document.getElementById("form-title").innerText = "Cadastro de Corretor";
-                document.getElementById("submit-btn").innerText = "Enviar";
-                document.getElementById("cancel-btn").style.display = "none";
-                document.getElementById("form-corretor").reset();
-                document.getElementById("user-id").value = "";
-            }
-
-            function excluir(id) {
-                if (confirm("Tem certeza que deseja excluir este corretor?")) {
-                    window.location.href = "./PHP/excluir.php?id=" + id;
-                }
-            }
-        </script>
+    <script src="./JS/criarLinha.js"></script>
 
         <!-- SweetAlert para mensagens de sucesso -->
         <script>
