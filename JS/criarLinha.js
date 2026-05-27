@@ -32,7 +32,7 @@
 
             function editar(id) {
                 document.getElementById("form-title").innerText = "Editar Corretor";
-                document.getElementById("submit-btn").innerText = "Salvar Alterações";
+                document.getElementById("submit-btn").innerText = "Salvar";
                 document.getElementById("cancel-btn").style.display = "block";
 
                 const linha = document.querySelector(`tr[data-id='${id}']`);

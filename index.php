@@ -33,13 +33,14 @@ error_log("1");
                 <input type="hidden" name="id" id="user-id" value="">
                 <div class="d-flex gap-2 mt-4 mb-3">
                     <input type="text" placeholder="Digite seu CPF" name="cpf" id="user-cpf" class="form-control input" minlength="11" required>
-                    <input type="text" placeholder="Digite seu Creci" name="creci" id="user-creci" class="form-control input" minlength="2" required>
+                    <input type="text" placeholder="Digite seu Creci" name="creci" id="user-creci" class="form-control input" minlength="2" maxlength="8" required>
                 </div>
                 <input type="text" placeholder="Digite seu nome" name="nome" id="user-nome" class="form-control input" minlength="2" required>
                 <div class="d-flex justify-content-center">
-                <button type="submit" class="btn form-control estilo mt-3" id="submit-btn">Enviar</button>
+                <button type="submit" class="btn form-control estilo mt-2 text-center align-items-center" id="submit-btn">Enviar</button>
+                
+                <button type="button" class="btn form-control estilo mt-2 " id="cancel-btn" style="display:none;" onclick="cancelarEdicao()">Cancelar</button>
                 </div>
-                <button type="button" class="btn btn-secondary form-control estilo mt-2 " id="cancel-btn" style="display:none;" onclick="cancelarEdicao()">Cancelar</button>
             </form>
             </div>
             <div class="tabela">
@@ -67,8 +68,8 @@ error_log("1");
                             echo "<td>" . $row['creci'] . "</td>";
                             echo "<td>" . formatarCPF($row['CPF']) . "</td>";
                             echo "<td>
-                                    <button onclick='editar(" . $row['id'] . ")'>Editar</button>
-                                    <button onclick='excluir(" . $row['id'] . ")'>Excluir</button>
+                                    <button onclick='editar(" . $row['id'] . ")' class='botao'>Editar</button>
+                                    <button onclick='excluir(" . $row['id'] . ")' class='botao'>Excluir</button>
                                   </td>";
                             echo "</tr>";
                         }
