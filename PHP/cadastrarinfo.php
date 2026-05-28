@@ -10,6 +10,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     $cpf = preg_replace('/\D/', '', $cpf);
 
+    $consCpf =  $conn->prepare("SELECT * FROM corretores WHERE CPF = ?");
+    $consCpf->bind_param("s", $cpf);
+    $consCpf->execute();
+    $dados = $consCpf->get_result();
+    $existe = false;
+
+    if($dados->num_rows > 0){
+         header("Location: ../index.php");
+         $_SESSION['erro'] = "CPF já cadastrado!";
+          exit();
+    }else{
     if (!empty($id)) {
         // Atualizar os dados do corretor no banco de dados
         $sql = "UPDATE corretores SET nome=?, creci=?, CPF=? WHERE id=?";
@@ -25,7 +36,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         //se for adicionar um novo usuario a variavel vai valer 1
         $_SESSION['info'] = "1";
     }
-
+    }
     if ($stmt->execute()) {
         // Redireciona de volta para a página principal
         header("Location: ../index.php");

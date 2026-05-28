@@ -4,8 +4,8 @@ ini_set('display_errors', 1);
 error_reporting(E_ALL);
 $mysqli = include __DIR__ . '/PHP/conexao.php';
 
-// Consulta para pegar todos os dados da tabela "corretores"
 
+// Consulta para pegar todos os dados da tabela "corretores"
 
 $conexao = $mysqli->prepare("SELECT id, nome, creci, CPF FROM corretores");
 $conexao->execute();
@@ -26,16 +26,16 @@ error_log("1");
     <main class="d-flex justify-content-center align-items-center vh-100">
     <div class="divfundo">
     <h1 class="text-center cortexto" id="form-title">Cadastro de Corretor</h1>
-    <div class="d-flex mt-5 d-flex justify-content-center gap-5 cortexto">
+    <div class="d-flex mt-5 d-flex justify-content-center gap-5 cortexto divformacao">
             <div class="divform ">
             <h2>Digite os seus dados</h2>
                  <form method="POST" action="./PHP/cadastrarinfo.php" id="form-corretor">
                 <input type="hidden" name="id" id="user-id" value="">
                 <div class="d-flex gap-2 mt-4 mb-3">
-                    <input type="text" placeholder="Digite seu CPF" name="cpf" id="user-cpf" class="form-control input" minlength="11" required>
-                    <input type="text" placeholder="Digite seu Creci" name="creci" id="user-creci" class="form-control input" minlength="2" maxlength="8" required>
+                    <input type="text" placeholder="Digite o CPF" name="cpf" id="user-cpf" class="form-control input" minlength="11" required>
+                    <input type="text" placeholder="Digite o Creci" name="creci" id="user-creci" class="form-control input" minlength="2" maxlength="7" required>
                 </div>
-                <input type="text" placeholder="Digite seu nome" name="nome" id="user-nome" class="form-control input" minlength="2" required>
+                <input type="text" placeholder="Digite seu nome" name="nome" id="user-nome" class="form-control input" minlength="2" maxlength="10" required>
                 <div class="d-flex justify-content-center">
                 <button type="submit" class="btn form-control estilo mt-2 text-center align-items-center" id="submit-btn">Enviar</button>
                 
@@ -68,8 +68,8 @@ error_log("1");
                             echo "<td>" . $row['creci'] . "</td>";
                             echo "<td>" . formatarCPF($row['CPF']) . "</td>";
                             echo "<td>
-                                    <button onclick='editar(" . $row['id'] . ")' class='botao'>Editar</button>
-                                    <button onclick='excluir(" . $row['id'] . ")' class='botao'>Excluir</button>
+                                    <button onclick='editar(" . $row['id'] . ")' class='botao'><p>Editar</p></button>
+                                    <button onclick='excluir(" . $row['id'] . ")' class='botao'><p>Excluir</p></button>
                                   </td>";
                             echo "</tr>";
                         }
@@ -94,6 +94,14 @@ error_log("1");
         <script>
         document.addEventListener("DOMContentLoaded", function () {
             <?php
+            if(isset($_SESSION['erro'])){
+
+                echo "alert('{$_SESSION['erro']}');";
+
+                unset($_SESSION['erro']);
+}
+
+            
             if (isset($_SESSION['info'])) {
                 echo "Swal.fire({";
                 if ($_SESSION['info'] == 1) {
@@ -107,6 +115,7 @@ error_log("1");
 
                 // Limpa a sessão para não exibir novamente
                 unset($_SESSION['info']);
+
             }
             ?>
         });

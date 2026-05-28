@@ -57,3 +57,23 @@
                     window.location.href = "./PHP/excluir.php?id=" + id;
                 }
             }
+            function mudarplaceholder() {
+                const nome = document.getElementById("user-nome");
+                const creci = document.getElementById("user-creci")
+                const cpf = document.getElementById("user-cpf")
+
+                if(window.innerWidth <= 1100){
+                    nome.placeholder = "Nome";
+                    creci.placeholder = "Creci";
+                    cpf.placeholder = "Cpf";
+                }
+                if(window.innerWidth <= 850){
+                    nome.placeholder = "Digite o seu nome";
+                    creci.placeholder = "Digite o seu creci";
+                    cpf.placeholder = "Digite o seu cpf";
+                }
+            }
+            mudarplaceholder();
+            window.addEventListener("resize", mudarplaceholder);
+
+             
