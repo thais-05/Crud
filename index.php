@@ -7,7 +7,7 @@ $mysqli = include __DIR__ . '/PHP/conexao.php';
 
 // Consulta para pegar todos os dados da tabela "corretores"
 
-$conexao = $mysqli->prepare("SELECT id, nome, creci, CPF FROM corretores");
+$conexao = $mysqli->prepare("SELECT id, nome, creci, CPF FROM corretores ORDER BY id DESC");
 $conexao->execute();
 $dados = $conexao->get_result();
 error_log("1");
@@ -33,7 +33,7 @@ error_log("1");
                 <input type="hidden" name="id" id="user-id" value="">
                 <div class="d-flex gap-2 mt-4 mb-3">
                     <input type="text" placeholder="Digite o CPF" name="cpf" id="user-cpf" class="form-control input" minlength="11" required>
-                    <input type="text" placeholder="Digite o Creci" name="creci" id="user-creci" class="form-control input" minlength="2" maxlength="7" required>
+                    <input type="text" placeholder="Digite o Creci" name="creci" id="user-creci" class="form-control input" minlength="2" maxlength="4" required>
                 </div>
                 <input type="text" placeholder="Digite seu nome" name="nome" id="user-nome" class="form-control input" minlength="2" maxlength="10" required>
                 <div class="d-flex justify-content-center">
