@@ -16,11 +16,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $dados = $consCpf->get_result();
     $existe = false;
 
-    if($dados->num_rows > 0){
-         header("Location: ../index.php");
-         $_SESSION['erro'] = "CPF já cadastrado!";
-          exit();
-    }else{
+    
     if (!empty($id)) {
         // Atualizar os dados do corretor no banco de dados
         $sql = "UPDATE corretores SET nome=?, creci=?, CPF=? WHERE id=?";
@@ -28,15 +24,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stmt->bind_param("sssi", $nome, $creci, $cpf, $id);
         //se for apenas alterar os dados a variavel vai valer 2
         $_SESSION['info'] = "2";
-    } else {
+    } 
+    else{
+        if($dados->num_rows > 0){
+         header("Location: ../index.php");
+         $_SESSION['erro'] = "CPF já cadastrado!";
+          exit();
+          }
+          else{
         // Inserir um novo corretor
         $sql = "INSERT INTO corretores (nome, creci, CPF) VALUES (?, ?, ?)";
         $stmt = $conn->prepare($sql);
         $stmt->bind_param("sss", $nome, $creci, $cpf);
         //se for adicionar um novo usuario a variavel vai valer 1
         $_SESSION['info'] = "1";
+        }
     }
-    }
+
+    
+    
+    
     if ($stmt->execute()) {
         // Redireciona de volta para a página principal
         header("Location: ../index.php");
