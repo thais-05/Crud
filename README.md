@@ -36,6 +36,7 @@ https://thais.infinityfreeapp.com/
 - CSS3<br>
 - PHP<br>
 - MySQL
+- JavaScript
 
 ---
 
